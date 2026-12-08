@@ -68,14 +68,10 @@
     transform:translate3d(var(--gx,0px),var(--gy,0px),0);will-change:transform}
   .grid{--ga:var(--grid)}
   /* cursor-lit patch of grid: same lines, brighter, masked to a soft circle at the pointer */
-  .grid-lit{--ga:.34;pointer-events:none;opacity:var(--lit,0);
-    -webkit-mask-image:radial-gradient(300px circle at var(--cx,50%) var(--cy,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 80%);
-            mask-image:radial-gradient(300px circle at var(--cx,50%) var(--cy,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 80%)}
-  .hero.dark .grid-lit{--ga:.3}
-  .cursor-glow{left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle,rgba(255,79,31,var(--cg)) 0%,rgba(255,79,31,0) 62%);opacity:var(--lit,0);
-    transform:translate3d(var(--px,720px),var(--py,450px),0)}
-  .hero{--cg:.09} .hero.dark{--cg:.13}
+  .grid-lit{--ga:.2;pointer-events:none;opacity:var(--lit,0);
+    -webkit-mask-image:radial-gradient(200px circle at var(--cx,50%) var(--cy,50%),#000 0%,rgba(0,0,0,.4) 45%,transparent 78%);
+            mask-image:radial-gradient(200px circle at var(--cx,50%) var(--cy,50%),#000 0%,rgba(0,0,0,.4) 45%,transparent 78%)}
+  .hero.dark .grid-lit{--ga:.17}
   .cross{transform:translate3d(calc(var(--gx,0px) * .5),calc(var(--gy,0px) * .5),0)}
   .fade{inset:0;background:radial-gradient(ellipse 62% 70% at 50% 30%, rgba(var(--fade),0) 0%, rgba(var(--fade),1) 100%)}
   .spot{left:340px;top:110px;width:760px;height:440px;border-radius:50%;background:var(--spot);filter:blur(120px)}
@@ -220,8 +216,7 @@
     <div class="abs grid"></div>
     <div class="abs fade"></div>
     <div class="abs spot"></div>
-    <div class="abs cursor-glow"></div>
-    <div class="abs grid-lit"></div>
+        <div class="abs grid-lit"></div>
     <span class="abs cross" style="left:377px;top:185px"></span>
     <span class="abs cross" style="left:1049px;top:185px"></span>
     <span class="abs cross" style="left:377px;top:473px"></span>
@@ -365,7 +360,7 @@
   // ---------- hover: grid drifts against the pointer, and lights up under it ----------
   (function(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;
-    const MAX=40; let tx=0,ty=0,gx=0,gy=0,px=720,py=450,tl=0,l=0;
+    const MAX=14; let tx=0,ty=0,gx=0,gy=0,px=720,py=450,tl=0,l=0;
     hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();
       px=(e.clientX-r.left)/r.width*1440; py=(e.clientY-r.top)/r.height*900;
       tx=-(px/1440-.5)*2*MAX; ty=-(py/900-.5)*2*MAX; tl=1;});
@@ -373,7 +368,6 @@
     (function tick(){gx+=(tx-gx)*.07; gy+=(ty-gy)*.07; l+=(tl-l)*.08;
       hero.style.setProperty('--gx',gx.toFixed(2)+'px'); hero.style.setProperty('--gy',gy.toFixed(2)+'px');
       hero.style.setProperty('--lit',l.toFixed(3));
-      hero.style.setProperty('--px',px.toFixed(1)+'px'); hero.style.setProperty('--py',py.toFixed(1)+'px');
       hero.style.setProperty('--cx',(px+96-gx).toFixed(1)+'px'); hero.style.setProperty('--cy',(py+96-gy).toFixed(1)+'px');
       requestAnimationFrame(tick);})();
   })();
